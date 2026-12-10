@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>비앤비컨설팅 대표님 - 지원사업 현황 | BnB컨설팅</title>
+<meta property="og:title" content="비앤비컨설팅 지원사업 매칭 현황">
+<meta property="og:description" content="이번 주 매칭된 지원사업 0건, 마감임박 0건 확인하기">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: #FFFFFF; color: #232320;
+    font-family: -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  header p.name { margin: 0; font-size: 18px; font-weight: 600; }
+  header p.sub { margin: 4px 0 0; font-size: 13px; color: #6B6A63; }
+  .stats { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .stats.active { display: grid; }
+  .stat { background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 10px; padding: 12px 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .stat .num { font-size: 20px; font-weight: 600; }
+  .stat .lbl { font-size: 14px; color: #6B6A63; margin: 0 0 4px; }
+  .stat.warn .num { color: #185FA5; }
+  .notice { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 14px;
+    font-size: 14px; font-weight: 700; color: #185FA5; line-height: 1.5; }
+  .notice svg { flex-shrink: 0; margin-top: 1px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tab-btn { flex: 1; padding: 10px; border: 1px solid #E5E5E5; border-radius: 10px; background: #FFFFFF;
+    color: #6B6A63; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: #185FA5; color: #FFFFFF; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .cat-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .cat-btn { width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border: 1px solid #E5E5E5; border-radius: 10px;
+    background: #FFFFFF; color: #5F5E5A; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .cat-btn.active { background: #185FA5; border-color: #185FA5; color: #FFFFFF; }
+  .cat-btn-count { font-weight: 400; opacity: 0.85; font-size: 11px; }
+  .cat-panel { display: none; }
+  .cat-panel.active { display: block; }
+  .card { background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 12px; padding: 14px 16px;
+    margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .card .title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .card .org { margin: 3px 0 10px; font-size: 12px; color: #97968D; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; background: #EDEDED; color: #5F5E5A; }
+  .dday { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 20px; white-space: nowrap; }
+  .dday-urgent { background: #185FA5; color: #FFFFFF; }
+  .dday-normal { background: #E6F1FB; color: #185FA5; }
+  .dday-none { background: #EDEDED; color: #5F5E5A; }
+  .dday-closed { background: #EDEDED; color: #97968D; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+  .badge-warn { background: #FAEEDA; color: #854F0B; }
+  .badge-accent { background: #E6F1FB; color: #185FA5; }
+  .badge-neutral { background: #EDEDED; color: #5F5E5A; }
+  .badge-faint { background: #EDEDED; color: #97968D; }
+  .badge-pinned { background: #FDE2E2; color: #B91C1C; font-weight: 700; }
+  .badge-preferred { background: #EDE9FE; color: #6D28D9; font-weight: 700; }
+  .row { display: flex; gap: 6px; margin: 0 0 4px; font-size: 13px; line-height: 1.5; color: #3A3A36; }
+  .row .label { flex-shrink: 0; min-width: 62px; color: #97968D; font-size: 12px; }
+  .row .value { flex: 1; min-width: 0; }
+  .row .value.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .apply { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+    margin-top: 8px; border-radius: 50%; background: #185FA5; text-decoration: none; }
+  .empty { text-align: center; color: #6B6A63; font-size: 13px; padding: 32px 0; }
+
+  /* PC 화면(768px 이상)에서는 좁은 모바일 목록형 대신 넓은 2열 카드 그리드로 표시
+     (2026-08-20 - 모바일/PC 화면을 다르게 보여달라는 요청으로 추가). */
+  @media (min-width: 768px) {
+    .wrap { max-width: 900px; }
+    .cat-btns { display: flex; flex-direction: row; flex-wrap: wrap; }
+    .cat-btn { width: auto; }
+    .card-grid, .cat-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* 카드 크기는 기존(330px)의 3/4 수준으로, 글자 크기는 원래(모바일과 동일) 크기로 유지
+       (2026-08-20). 지원내용만 2줄로 다시 늘려달라는 요청(2026-08-20)으로 높이를 살짝
+       (248→270px) 더 늘려서 늘어난 줄이 잘리지 않게 함 - 모집대상은 계속 1줄 유지.
+       2026-08-31: AI 추천 이유 박스는 "매칭율 높은 순" 탭(.card-grid) 카드에만 있어서
+       그 탭만 330px로, AI 이유가 없는 "카테고리별" 탭(.cat-panel)은 다시 270px로 분리
+       (공통 .card 높이를 그대로 뒀더니 카테고리별 카드 하단에 불필요한 빈 여백이 생겼음). */
+    .card { margin-bottom: 0; box-sizing: border-box; overflow: hidden;
+      display: flex; flex-direction: column; padding: 10px 12px; }
+    .card-grid .card { height: 330px; }
+    .cat-panel .card { height: 270px; }
+    .card .card-top { margin-bottom: 5px; }
+    /* title/지원내용은 line-clamp만으로는 "최대 N줄"이지 "항상 N줄"이 아니라서, 글자 수가
+       짧은 카드는 그만큼 아래 요소(AI 추천사유 박스 등)가 위로 붙어 카드마다 위치가 들쭉날쭉
+       해짐(2026-09-02, 사용자 피드백) - min-height로 항상 N줄 분량을 확보해서 고정. */
+    .card .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      min-height: 40px; }
+    .card .org { margin: 2px 0 6px; }
+    .card .tags { gap: 4px; margin-bottom: 6px; }
+    .card .row { margin: 0 0 2px; }
+    .card .value.target { -webkit-line-clamp: 1; }
+    .card .value.content { -webkit-line-clamp: 2; min-height: 39px; }
+    .card .apply { margin-top: auto; }
+  }
+
+      .ai-reason {
+        display: flex; align-items: flex-start; gap: 6px;
+        background: var(--bg-accent, #EBF5FF); border-radius: 8px;
+        padding: 8px 10px; margin: 6px 0 4px; font-size: 12px;
+        color: var(--text-primary); line-height: 1.4;
+      }
+      .ai-reason-text {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .ai-icon { flex-shrink: 0; color: #3B82F6; font-size: 13px; margin-top: 1px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="name">비앤비컨설팅 대표님</p>
+      <p class="sub">지원사업 현황 · 2026-12-10 기준</p>
+    </header>
+    <p class="notice">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>테스트용 화면입니다. 실제 고객사 안내가 아닙니다.</span>
+    </p>
+    <div id="stats-rank" class="stats active">
+      <div class="stat">
+        <div class="lbl">이번 주 매칭된 지원사업</div>
+        <div class="num">0건</div>
+      </div>
+      <div class="stat warn">
+        <div class="lbl">마감임박(7일 이내)</div>
+        <div class="num">0건</div>
+      </div>
+    </div>
+    <div id="stats-category" class="stats">
+      <div class="stat">
+        <div class="lbl">이번 주 신규 지원사업</div>
+        <div class="num">0건</div>
+      </div>
+      <div class="stat warn">
+        <div class="lbl">마감임박(7일 이내)</div>
+        <div class="num">0건</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="rank" onclick="bnbSwitchTab('rank')">매칭율 높은 순</button>
+      <button class="tab-btn" data-tab="category" onclick="bnbSwitchTab('category')">카테고리별</button>
+    </div>
+    <div id="panel-rank" class="panel active">
+      <div class="card-grid"><p class="empty">이번 주 신규 등록된 지원사업이 없습니다.</p></div>
+    </div>
+    <div id="panel-category" class="panel">
+      <div class="cat-btns"><button class="cat-btn active" data-cat-idx="0" onclick="bnbSelectCategory(0)">R&amp;D/기술개발 <span class="cat-btn-count">0건</span></button><button class="cat-btn" data-cat-idx="1" onclick="bnbSelectCategory(1)">수출·해외진출 <span class="cat-btn-count">0건</span></button><button class="cat-btn" data-cat-idx="2" onclick="bnbSelectCategory(2)">세제·금융 <span class="cat-btn-count">0건</span></button><button class="cat-btn" data-cat-idx="3" onclick="bnbSelectCategory(3)">고용·인력 <span class="cat-btn-count">0건</span></button><button class="cat-btn" data-cat-idx="4" onclick="bnbSelectCategory(4)">인증·특허 취득 <span class="cat-btn-count">0건</span></button><button class="cat-btn" data-cat-idx="5" onclick="bnbSelectCategory(5)">기타 <span class="cat-btn-count">0건</span></button></div>
+      <div class="cat-panel active" id="cat-panel-0"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div><div class="cat-panel" id="cat-panel-1"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div><div class="cat-panel" id="cat-panel-2"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div><div class="cat-panel" id="cat-panel-3"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div><div class="cat-panel" id="cat-panel-4"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div><div class="cat-panel" id="cat-panel-5"><p class="empty">이번 주 이 카테고리에 매칭된 지원사업이 없습니다.</p></div>
+    </div>
+  </div>
+  <script>
+    function bnbSwitchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tab); });
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('panel-' + tab).classList.add('active');
+      document.querySelectorAll('.stats').forEach(function(s) { s.classList.remove('active'); });
+      document.getElementById('stats-' + tab).classList.add('active');
+    }
+    function bnbSelectCategory(idx) {
+      document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.toggle('active', Number(b.dataset.catIdx) === idx); });
+      document.querySelectorAll('.cat-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('cat-panel-' + idx).classList.add('active');
+    }
+  </script>
+</body>
+</html>
