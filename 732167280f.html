@@ -2048,5 +2048,52 @@
       document.getElementById('cat-panel-' + idx).classList.add('active');
     }
   </script>
+<script id="bnb-expire">
+(function () {
+  // 보는 날(한국 시간) 기준: 마감 지난 공고는 빼고, D-day와 건수를 다시 계산
+  var today = Date.parse(new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  all('.card').forEach(function (card) {
+    var end = null;
+    all('.row', card).forEach(function (row) {
+      var label = row.querySelector('.label'), value = row.querySelector('.value');
+      var m = label && value && label.textContent === '신청기간' && value.textContent.match(/~\s*(\d{4}-\d{2}-\d{2})/);
+      if (m) end = Date.parse(m[1]);
+    });
+    if (end === null || isNaN(end)) return;
+    var days = Math.round((end - today) / 86400000);
+    if (days < 0) { card.parentNode.removeChild(card); return; }
+    var badge = card.querySelector('.dday');
+    if (badge) {
+      badge.textContent = days === 0 ? 'D-day' : 'D-' + days;
+      badge.className = 'dday ' + (days <= 7 ? 'dday-urgent' : 'dday-normal');
+    }
+  });
+  var count = function (stats, cards) {
+    var nums = all('#' + stats + ' .num');
+    if (nums.length < 2) return;
+    nums[0].textContent = cards.length + '건';
+    nums[1].textContent = cards.filter(function (c) { return c.querySelector('.dday-urgent'); }).length + '건';
+  };
+  var empty = function (box, text) {
+    if (!box || box.querySelector('.card, .empty')) return;
+    var p = document.createElement('p');
+    p.className = 'empty';
+    p.style.gridColumn = '1 / -1';
+    p.textContent = text;
+    box.appendChild(p);
+  };
+  count('stats-rank', all('#panel-rank .card'));
+  count('stats-category', all('#panel-category .card'));
+  count('stats-extra', all('#panel-extra .card'));
+  empty(document.querySelector('#panel-rank .card-grid'), '지금 신청할 수 있는 추천 지원사업이 없습니다.');
+  empty(document.querySelector('#panel-extra .extra-list'), '지금 진행 중인 공고가 없습니다.');
+  all('.cat-panel').forEach(function (panel) {
+    var button = document.querySelector('.cat-btn[data-cat-idx="' + panel.id.replace('cat-panel-', '') + '"] .cat-btn-count');
+    if (button) button.textContent = all('.card', panel).length + '건';
+    empty(panel, '지금 신청할 수 있는 지원사업이 없습니다.');
+  });
+})();
+</script>
 </body>
 </html>
