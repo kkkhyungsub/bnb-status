@@ -2085,7 +2085,7 @@
     var end = null;
     all('.row', card).forEach(function (row) {
       var label = row.querySelector('.label'), value = row.querySelector('.value');
-      var m = label && value && label.textContent === '신청기간' && value.textContent.match(/~\s*(\d{4}-\d{2}-\d{2})/);
+      var m = label && value && /^(신청|접수)기간$/.test(label.textContent) && value.textContent.match(/~\s*(\d{4}-\d{2}-\d{2})/);
       if (m) end = Date.parse(m[1]);
     });
     if (end === null || isNaN(end)) return;
