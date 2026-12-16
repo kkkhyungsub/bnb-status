@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>(주)선스킨코스메틱 대표님 - 지원사업 현황 | BnB컨설팅</title>
 <meta property="og:title" content="(주)선스킨코스메틱 지원사업 매칭 현황">
-<meta property="og:description" content="이번 주 매칭된 지원사업 2건, 마감임박 2건 확인하기">
+<meta property="og:description" content="이번 주 매칭된 지원사업 1건, 마감임박 1건 확인하기">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -2343,6 +2343,43 @@
       document.getElementById('cat-panel-' + idx).classList.add('active');
     }
   </script>
+<!--admin-hide-->
+<script id="bnb-hidden" data-list="[{&quot;url&quot;: &quot;https://www.kotra.or.kr/subList/20000020753/subhome/bizAply/selectBizMntInfoDetail.do?&amp;dtlBizMntNo=26EX04D&amp;cpbizYn=N&quot;, &quot;title&quot;: &quot;2027 중국 상하이 미용 전시회&quot;}]">
+(function () {
+  var list = JSON.parse(document.getElementById('bnb-hidden').getAttribute('data-list'));
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var text = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+  all('.card').forEach(function (card) {
+    var link = card.querySelector('a.apply'), title = card.querySelector('.title');
+    var url = link ? link.getAttribute('href') : '';
+    var hit = list.some(function (x) { return x.url ? x.url === url : text(x.title) === text(title && title.textContent); });
+    if (hit) card.parentNode.removeChild(card);
+  });
+  ['rank', 'category', 'extra'].forEach(function (name) {
+    var nums = all('#stats-' + name + ' .num');
+    if (nums.length < 2) return;
+    var cards = all('#panel-' + name + ' .card');
+    nums[0].textContent = cards.length + '건';
+    nums[1].textContent = cards.filter(function (c) { return c.querySelector('.dday-urgent'); }).length + '건';
+  });
+  var empty = function (box, message) {
+    if (!box || box.querySelector('.card, .empty')) return;
+    var p = document.createElement('p');
+    p.className = 'empty';
+    p.style.gridColumn = '1 / -1';
+    p.textContent = message;
+    box.appendChild(p);
+  };
+  empty(document.querySelector('#panel-rank .card-grid'), '지금 신청할 수 있는 추천 지원사업이 없습니다.');
+  empty(document.querySelector('#panel-extra .extra-list'), '지금 진행 중인 공고가 없습니다.');
+  all('.cat-panel').forEach(function (panel) {
+    var button = document.querySelector('.cat-btn[data-cat-idx="' + panel.id.replace('cat-panel-', '') + '"] .cat-btn-count');
+    if (button) button.textContent = all('.card', panel).length + '건';
+    empty(panel, '지금 신청할 수 있는 지원사업이 없습니다.');
+  });
+})();
+</script>
+<!--/admin-hide-->
 <script id="bnb-expire">
 (function () {
   // 보는 날(한국 시간) 기준: 마감 지난 공고는 빼고, D-day와 건수를 다시 계산
