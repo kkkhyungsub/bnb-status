@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>(주)미디어알파 대표님 - 지원사업 현황 | BnB컨설팅</title>
 <meta property="og:title" content="(주)미디어알파 지원사업 매칭 현황">
-<meta property="og:description" content="이번 주 매칭된 지원사업 8건, 마감임박 3건 확인하기">
+<meta property="og:description" content="이번 주 매칭된 지원사업 2건, 마감임박 0건 확인하기">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -2441,6 +2441,43 @@
       document.getElementById('cat-panel-' + idx).classList.add('active');
     }
   </script>
+<!--admin-hide-->
+<script id="bnb-hidden" data-list="[{&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128316&quot;, &quot;title&quot;: &quot;2026년 6차 자동차 대체부품 장비사용기업 모집 공고&quot;}, {&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128346&quot;, &quot;title&quot;: &quot;2027년 미국 라스베가스 국제방송장비전시회 (NAB 2027) 한국관 참가기업 모집 공고&quot;}, {&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128348&quot;, &quot;title&quot;: &quot;2026년 IoT가전 개발 및 데이터분석 수요기업 모집 공고&quot;}, {&quot;url&quot;: &quot;https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128359&quot;, &quot;title&quot;: &quot;2027년 제조기반기업 공정자동화 구축 지원사업 공고&quot;}, {&quot;url&quot;: &quot;https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179937&quot;, &quot;title&quot;: &quot;기술기반 성장유망기업 발굴 및 정부지원사업 연계 참여기업 모집&quot;}, {&quot;url&quot;: &quot;https://www.sba.seoul.kr/Pages/ContentsMenu/Company_Support_Detail.aspx?RID=ca0ae5ae-69f4-f111-b404-d4f5ef4a1e33&quot;, &quot;title&quot;: &quot;2026년 B the B 칠레(비냐델마르) 상설 매장 입점기업 모집(뷰티/뷰티테크)&quot;}]">
+(function () {
+  var list = JSON.parse(document.getElementById('bnb-hidden').getAttribute('data-list'));
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var text = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+  all('.card').forEach(function (card) {
+    var link = card.querySelector('a.apply'), title = card.querySelector('.title');
+    var url = link ? link.getAttribute('href') : '';
+    var hit = list.some(function (x) { return x.url ? x.url === url : text(x.title) === text(title && title.textContent); });
+    if (hit) card.parentNode.removeChild(card);
+  });
+  ['rank', 'category', 'extra'].forEach(function (name) {
+    var nums = all('#stats-' + name + ' .num');
+    if (nums.length < 2) return;
+    var cards = all('#panel-' + name + ' .card');
+    nums[0].textContent = cards.length + '건';
+    nums[1].textContent = cards.filter(function (c) { return c.querySelector('.dday-urgent'); }).length + '건';
+  });
+  var empty = function (box, message) {
+    if (!box || box.querySelector('.card, .empty')) return;
+    var p = document.createElement('p');
+    p.className = 'empty';
+    p.style.gridColumn = '1 / -1';
+    p.textContent = message;
+    box.appendChild(p);
+  };
+  empty(document.querySelector('#panel-rank .card-grid'), '지금 신청할 수 있는 추천 지원사업이 없습니다.');
+  empty(document.querySelector('#panel-extra .extra-list'), '지금 진행 중인 공고가 없습니다.');
+  all('.cat-panel').forEach(function (panel) {
+    var button = document.querySelector('.cat-btn[data-cat-idx="' + panel.id.replace('cat-panel-', '') + '"] .cat-btn-count');
+    if (button) button.textContent = all('.card', panel).length + '건';
+    empty(panel, '지금 신청할 수 있는 지원사업이 없습니다.');
+  });
+})();
+</script>
+<!--/admin-hide-->
 <script id="bnb-expire">
 (function () {
   // 보는 날(한국 시간) 기준: 마감 지난 공고는 빼고, D-day와 건수를 다시 계산
