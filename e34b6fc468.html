@@ -123,7 +123,7 @@
   <div class="wrap">
     <header>
       <p class="name">(주)행사의신 대표님</p>
-      <p class="sub">지원사업 현황 · 일요일 매칭 기준일 2026-12-13</p>
+      <p class="sub" data-rank="지원사업 현황 · 일요일 매칭 기준일 2026-12-13" data-category="카테고리별 갱신 기준일 2026-12-16 (매일 갱신)">지원사업 현황 · 일요일 매칭 기준일 2026-12-13</p>
     </header>
     <p class="notice">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -152,7 +152,6 @@
         <div class="lbl">마감임박(7일 이내)</div>
         <div class="num">40건</div>
       </div>
-      <p class="asof" style="grid-column:1/-1;margin:0;font-size:12px;color:#6B6A63;">카테고리별 갱신 기준일 2026-12-16 (매일 갱신)</p>
     </div>
     <div id="stats-extra" class="stats">
       <div class="stat">
@@ -2623,6 +2622,7 @@
       document.getElementById('panel-' + tab).classList.add('active');
       document.querySelectorAll('.stats').forEach(function(s) { s.classList.remove('active'); });
       document.getElementById('stats-' + tab).classList.add('active');
+      var h = document.querySelector('header p.sub'); if (h && h.dataset.rank) h.textContent = (tab === 'category' && h.dataset.category) || h.dataset.rank;
     }
     function bnbSelectCategory(idx) {
       document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.toggle('active', Number(b.dataset.catIdx) === idx); });
